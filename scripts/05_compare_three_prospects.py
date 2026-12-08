@@ -109,11 +109,14 @@ def plot_three_prospects(
     p2_order = ["full_ordered", "drama_pruned", "mustard_keyframe_diff", "single_frame"]
     p2_short = {"full_ordered": "Full", "drama_pruned": "DRAMA-Pruned", "mustard_keyframe_diff": "MUSTARD-KF", "single_frame": "1-Frame"}
     markers = {"full_ordered": "o", "drama_pruned": "s", "mustard_keyframe_diff": "^", "single_frame": "D"}
+    offsets_3b = {"full_ordered": (12, 12), "mustard_keyframe_diff": (-18, 22), "drama_pruned": (8, 12), "single_frame": (-4, 12)}
+    offsets_7b = {"full_ordered": (14, -22), "mustard_keyframe_diff": (-16, -26), "drama_pruned": (6, -20), "single_frame": (-4, -22)}
 
     for m_idx, an in enumerate(analyses):
         p2 = an["prospect_2_drama_med_pareto"]
         col = model_cols[m_idx % len(model_cols)]
         short_name = an["model_name"].split("/")[-1].replace("-Instruct", "")
+        offs = offsets_3b if m_idx == 0 else offsets_7b
         xs, ys = [], []
         for c in p2_order:
             if c not in p2:
@@ -127,19 +130,20 @@ def plot_three_prospects(
                 f"{p2_short[c]}\n({acc_pct:.1f}%)",
                 (red_pct, acc_pct),
                 textcoords="offset points",
-                xytext=(0, 8 if m_idx == 0 else -18),
+                xytext=offs[c],
                 ha="center",
-                fontsize=7.3,
+                fontsize=7.2,
                 color=col,
                 fontweight="bold",
+                arrowprops={"arrowstyle": "-", "color": col, "lw": 0.6, "alpha": 0.6} if c in ("full_ordered", "mustard_keyframe_diff") else None,
             )
         if len(xs) >= 2:
             ax2.plot(xs, ys, linestyle="-", lw=1.4, color=col, alpha=0.75, label=short_name)
 
     ax2.set_xlabel("Visual Token Reduction vs. Full (%)")
     ax2.set_ylabel("Accuracy (%)")
-    ax2.set_xlim(-10, 85)
-    ax2.set_ylim(15, 75)
+    ax2.set_xlim(-18, 82)
+    ax2.set_ylim(28, 56)
     ax2.yaxis.grid(True, linestyle=":", alpha=0.45, color="#999999")
     ax2.set_title("Prospect 2: DRAMA-Med Pruning Pareto")
     ax2.legend(loc="lower left", frameon=False, fontsize=8.0)

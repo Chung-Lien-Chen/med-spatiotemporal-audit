@@ -1,0 +1,922 @@
+{
+  "summary": {
+    "total_evaluated": 200,
+    "shortcut_hardened_count": 100,
+    "unique_video_ids": 100,
+    "zero_video_overlap_verified": true,
+    "counts": {
+      "train": 70,
+      "val": 15,
+      "test": 15
+    },
+    "seed": 42
+  },
+  "splits": {
+    "train": [
+      {
+        "item_id": "kidneys_pyelonephritis_ultrasound_-t0VeYyOZJk_4",
+        "video_id": "-t0VeYyOZJk",
+        "system": "urinary_system",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.709609
+      },
+      {
+        "item_id": "small_intestine_small_bowel_obstruction_CT_03onm5s73Mg_39",
+        "video_id": "03onm5s73Mg",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.369924
+      },
+      {
+        "item_id": "small_intestine_Crohn’s_disease_MRI_enterography_3EtPhTGGlwA_19",
+        "video_id": "3EtPhTGGlwA",
+        "system": "digestive_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.999887
+      },
+      {
+        "item_id": "lymph_nodes_lymphadenitis_ultrasound_3Gjma9RPImg_7",
+        "video_id": "3Gjma9RPImg",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.862879
+      },
+      {
+        "item_id": "testes_testicular_torsion_Doppler_ultrasound_3oooPSOv28E_108",
+        "video_id": "3oooPSOv28E",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.744308
+      },
+      {
+        "item_id": "pulmonary_arteries_pulmonary_embolism_CT_angiography_4SIaWLhW8-Y_20",
+        "video_id": "4SIaWLhW8-Y",
+        "system": "circulatory_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.614168
+      },
+      {
+        "item_id": "lung_lung_cancer_CT_4iez58CILXk_5",
+        "video_id": "4iez58CILXk",
+        "system": "respiratory_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.310162
+      },
+      {
+        "item_id": "trachea_bronchi_bronchial_asthma_bronchography_4k_I8ryE3c4_7",
+        "video_id": "4k_I8ryE3c4",
+        "system": "respiratory_system",
+        "modality": "other",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.309958
+      },
+      {
+        "item_id": "parathyroid_hyperparathyroidism_ultrasound_5YJXJtVAiHI_27",
+        "video_id": "5YJXJtVAiHI",
+        "system": "endocrine_system",
+        "modality": "ultrasound",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.374237
+      },
+      {
+        "item_id": "heart_cardiomyopathy_MRI_7FRX5mnwqSU_24",
+        "video_id": "7FRX5mnwqSU",
+        "system": "circulatory_system",
+        "modality": "MRI",
+        "label": "D",
+        "order_explicit": true,
+        "mean_redundancy": 0.662571
+      },
+      {
+        "item_id": "stomach_gastric_cancer_CT_8gtvHTkEvmA_26",
+        "video_id": "8gtvHTkEvmA",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "E",
+        "order_explicit": false,
+        "mean_redundancy": 0.672852
+      },
+      {
+        "item_id": "skeletal_muscles_muscle_tear_MRI_9Eb9wreBN-Y_3",
+        "video_id": "9Eb9wreBN-Y",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.232634
+      },
+      {
+        "item_id": "bones_bone_fracture_radiograph_9_2dzCg32bk_22",
+        "video_id": "9_2dzCg32bk",
+        "system": "musculoskeletal_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.158101
+      },
+      {
+        "item_id": "bones_bone_fracture_radiograph_9eSS4LD7ZI8_40",
+        "video_id": "9eSS4LD7ZI8",
+        "system": "musculoskeletal_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.466346
+      },
+      {
+        "item_id": "gallbladder_gallstones_ultrasound_9evl3vEbl-Y_12",
+        "video_id": "9evl3vEbl-Y",
+        "system": "digestive_system",
+        "modality": "ultrasound",
+        "label": "D",
+        "order_explicit": false,
+        "mean_redundancy": 0.0
+      },
+      {
+        "item_id": "aorta_aortic_dissection_MR_angiography_9k-VXONRl3A_32",
+        "video_id": "9k-VXONRl3A",
+        "system": "circulatory_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.408488
+      },
+      {
+        "item_id": "uterus_endometrial_cancer_MRI_9rT9L1GlwzU_24",
+        "video_id": "9rT9L1GlwzU",
+        "system": "reproductive_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.573616
+      },
+      {
+        "item_id": "ureters_ureteral_stones_CT_urography_AZxgHXnzGy4_25",
+        "video_id": "AZxgHXnzGy4",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.003781
+      },
+      {
+        "item_id": "cervix_cervical_cancer_MRI_C_8sq66P9lc_136",
+        "video_id": "C_8sq66P9lc",
+        "system": "reproductive_system",
+        "modality": "MRI",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.678574
+      },
+      {
+        "item_id": "spinal_cord_spinal_cord_injury_MRI_GpYCqbktWbM_67",
+        "video_id": "GpYCqbktWbM",
+        "system": "central_nervous_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.419555
+      },
+      {
+        "item_id": "gallbladder_gallbladder_cancer_CT_HP0cpVHana0_12",
+        "video_id": "HP0cpVHana0",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.199122
+      },
+      {
+        "item_id": "ears_otitis_media_temporal_bone_CT_J84bE7u1dgA_81",
+        "video_id": "J84bE7u1dgA",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "CT",
+        "label": "D",
+        "order_explicit": false,
+        "mean_redundancy": 0.999469
+      },
+      {
+        "item_id": "heart_myocardial_infarction_CT_KQoZ6yg-edU_30",
+        "video_id": "KQoZ6yg-edU",
+        "system": "circulatory_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.182244
+      },
+      {
+        "item_id": "spine_spondylolisthesis_radiograph_L2wbeHtRD7Q_71",
+        "video_id": "L2wbeHtRD7Q",
+        "system": "musculoskeletal_system",
+        "modality": "X-ray",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.631515
+      },
+      {
+        "item_id": "gallbladder_gallstones_ultrasound_L3e-YdQRa-A_17",
+        "video_id": "L3e-YdQRa-A",
+        "system": "digestive_system",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.304806
+      },
+      {
+        "item_id": "pleura_pleural_effusion_ultrasound_LGhUiiJK47w_36",
+        "video_id": "LGhUiiJK47w",
+        "system": "respiratory_system",
+        "modality": "ultrasound",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.610567
+      },
+      {
+        "item_id": "aorta_aortic_aneurysm_CT_LU7cy8Lchgo_25",
+        "video_id": "LU7cy8Lchgo",
+        "system": "circulatory_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.652923
+      },
+      {
+        "item_id": "kidneys_pyelonephritis_ultrasound_LoWQV9jL3eQ_6",
+        "video_id": "LoWQV9jL3eQ",
+        "system": "urinary_system",
+        "modality": "ultrasound",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.168152
+      },
+      {
+        "item_id": "skeletal_muscles_muscle_tear_MRI_MPqjFEhEBB4_53",
+        "video_id": "MPqjFEhEBB4",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.888266
+      },
+      {
+        "item_id": "lung_pneumonia_chest_radiograph_MhxR5HgMP1k_1",
+        "video_id": "MhxR5HgMP1k",
+        "system": "respiratory_system",
+        "modality": "X-ray",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.595828
+      },
+      {
+        "item_id": "hypothalamus_hypothalamic_tumor_MRI_MoWzrdee12I_5",
+        "video_id": "MoWzrdee12I",
+        "system": "endocrine_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.651882
+      },
+      {
+        "item_id": "pancreas_pancreatic_cancer_CT_OB38LsrltvI_14",
+        "video_id": "OB38LsrltvI",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.346261
+      },
+      {
+        "item_id": "testes_testicular_torsion_Doppler_ultrasound_OlvDIQ9XTHU_19",
+        "video_id": "OlvDIQ9XTHU",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.467781
+      },
+      {
+        "item_id": "salivary_glands_salivary_gland_tumor_ultrasound_P1ghsFjbAc4_6",
+        "video_id": "P1ghsFjbAc4",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.6784
+      },
+      {
+        "item_id": "aorta_aortic_aneurysm_CT_PcOh7Zx8UxE_29",
+        "video_id": "PcOh7Zx8UxE",
+        "system": "circulatory_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.623219
+      },
+      {
+        "item_id": "ureters_ureteral_stricture_MR_urography_Sk2ZAXs0-QQ_31",
+        "video_id": "Sk2ZAXs0-QQ",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.464905
+      },
+      {
+        "item_id": "lymph_nodes_lymphoma_CT_UN9w0KpFNqQ_22",
+        "video_id": "UN9w0KpFNqQ",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.475029
+      },
+      {
+        "item_id": "adrenal_glands_adrenal_adenoma_CT_VHPh3fhmQuw_32",
+        "video_id": "VHPh3fhmQuw",
+        "system": "endocrine_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.480833
+      },
+      {
+        "item_id": "urethra_urethral_stricture_urethrography_VPPH9YU4BGk_11",
+        "video_id": "VPPH9YU4BGk",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.981385
+      },
+      {
+        "item_id": "salivary_glands_salivary_gland_tumor_ultrasound_WOZWkt8kcSE_24",
+        "video_id": "WOZWkt8kcSE",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.738578
+      },
+      {
+        "item_id": "esophagus_esophageal_cancer_CT_Xd_HpN-Leqc_9",
+        "video_id": "Xd_HpN-Leqc",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.184201
+      },
+      {
+        "item_id": "ureters_ureteral_stones_CT_urography_YS1ed0xa-CE_14",
+        "video_id": "YS1ed0xa-CE",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.791449
+      },
+      {
+        "item_id": "ovaries_ovarian_cyst_ultrasound__C9uDnZtgQY_2",
+        "video_id": "_C9uDnZtgQY",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.918079
+      },
+      {
+        "item_id": "vagina_vaginal_prolapse_transvaginal_ultrasound__De8QLJPaDI_29",
+        "video_id": "_De8QLJPaDI",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.224098
+      },
+      {
+        "item_id": "lung_lung_cancer_CT_aIHAdeRWLrc_35",
+        "video_id": "aIHAdeRWLrc",
+        "system": "respiratory_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.289864
+      },
+      {
+        "item_id": "joints_rheumatoid_arthritis_MRI_aJjDZr4dh3M_169",
+        "video_id": "aJjDZr4dh3M",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.930362
+      },
+      {
+        "item_id": "urethra_urethral_injury_CT_urethrography_a_xLf8k4_KY_26",
+        "video_id": "a_xLf8k4_KY",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.717017
+      },
+      {
+        "item_id": "pancreas_(endocrine)_pancreatic_neuroendocrine_tumor_MRI_bpzcCXDq_g8_16",
+        "video_id": "bpzcCXDq_g8",
+        "system": "endocrine_system",
+        "modality": "MRI",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.268514
+      },
+      {
+        "item_id": "joints_osteoarthritis_radiograph_cqwJMA1qaIo_20",
+        "video_id": "cqwJMA1qaIo",
+        "system": "musculoskeletal_system",
+        "modality": "X-ray",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.60574
+      },
+      {
+        "item_id": "lung_pneumonia_chest_radiograph_d1yDZmfWHFY_42",
+        "video_id": "d1yDZmfWHFY",
+        "system": "respiratory_system",
+        "modality": "X-ray",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.722396
+      },
+      {
+        "item_id": "spine_disc_herniation_MRI_d3lKNCoqj74_94",
+        "video_id": "d3lKNCoqj74",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.651475
+      },
+      {
+        "item_id": "skeletal_muscles_muscle_tear_MRI_eSda6RhPDNo_60",
+        "video_id": "eSda6RhPDNo",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.734873
+      },
+      {
+        "item_id": "spine_spondylolisthesis_radiograph_g-C1AXOAv94_70",
+        "video_id": "g-C1AXOAv94",
+        "system": "musculoskeletal_system",
+        "modality": "X-ray",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.353888
+      },
+      {
+        "item_id": "prostate_prostate_cancer_MRI_kJGdaoJVtlA_1",
+        "video_id": "kJGdaoJVtlA",
+        "system": "reproductive_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.342914
+      },
+      {
+        "item_id": "urethra_urethral_injury_CT_urethrography_l-8jy1HURhk_1",
+        "video_id": "l-8jy1HURhk",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.206435
+      },
+      {
+        "item_id": "heart_cardiomyopathy_MRI_lGFbyP6s4AQ_1",
+        "video_id": "lGFbyP6s4AQ",
+        "system": "circulatory_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.54388
+      },
+      {
+        "item_id": "skeletal_muscles_muscle_tear_MRI_m_34buNeZ04_151",
+        "video_id": "m_34buNeZ04",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.837984
+      },
+      {
+        "item_id": "lung_lung_cancer_CT_myFFaqMp3_k_14",
+        "video_id": "myFFaqMp3_k",
+        "system": "respiratory_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.610438
+      },
+      {
+        "item_id": "hypothalamus_hypothalamic_tumor_MRI_n4D6ycYkxcc_3",
+        "video_id": "n4D6ycYkxcc",
+        "system": "endocrine_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.881913
+      },
+      {
+        "item_id": "vagina_vaginal_cancer_MRI_nRIW4NFP_Ss_91",
+        "video_id": "nRIW4NFP_Ss",
+        "system": "reproductive_system",
+        "modality": "MRI",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.571301
+      },
+      {
+        "item_id": "bones_bone_fracture_radiograph_okbS9zhomO4_44",
+        "video_id": "okbS9zhomO4",
+        "system": "musculoskeletal_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.273023
+      },
+      {
+        "item_id": "skeletal_muscles_myositis_ultrasound_qjZppb2lQNw_23",
+        "video_id": "qjZppb2lQNw",
+        "system": "musculoskeletal_system",
+        "modality": "ultrasound",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.508705
+      },
+      {
+        "item_id": "pulmonary_arteries_pulmonary_embolism_CT_angiography_rmX9AeGYscU_101",
+        "video_id": "rmX9AeGYscU",
+        "system": "circulatory_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.915467
+      },
+      {
+        "item_id": "thyroid_thyroid_nodule_ultrasound_t9aEMNRo-Gs_36",
+        "video_id": "t9aEMNRo-Gs",
+        "system": "endocrine_system",
+        "modality": "ultrasound",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.2024
+      },
+      {
+        "item_id": "kidneys_renal_cell_carcinoma_MRI_wbrrSDNLxsk_9",
+        "video_id": "wbrrSDNLxsk",
+        "system": "urinary_system",
+        "modality": "MRI",
+        "label": "D",
+        "order_explicit": false,
+        "mean_redundancy": 0.963396
+      },
+      {
+        "item_id": "joints_rheumatoid_arthritis_MRI_wh5iRQNg4bI_46",
+        "video_id": "wh5iRQNg4bI",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.374715
+      },
+      {
+        "item_id": "testes_epididymitis_ultrasound_x5Epmj_uUtM_4",
+        "video_id": "x5Epmj_uUtM",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.612106
+      },
+      {
+        "item_id": "ureters_ureteral_stricture_MR_urography_y-ykTUrKatY_12",
+        "video_id": "y-ykTUrKatY",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.59892
+      },
+      {
+        "item_id": "kidneys_renal_cell_carcinoma_MRI_yEisjNABDEE_22",
+        "video_id": "yEisjNABDEE",
+        "system": "urinary_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.889032
+      },
+      {
+        "item_id": "lymph_nodes_lymphadenitis_ultrasound_yaF89h7PdQo_4",
+        "video_id": "yaF89h7PdQo",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "ultrasound",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.49567
+      }
+    ],
+    "val": [
+      {
+        "item_id": "liver_liver_cirrhosis_CT_-0WrCtDe6IQ_61",
+        "video_id": "-0WrCtDe6IQ",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.722109
+      },
+      {
+        "item_id": "kidneys_renal_cell_carcinoma_MRI_Ax7NgQIBTAg_73",
+        "video_id": "Ax7NgQIBTAg",
+        "system": "urinary_system",
+        "modality": "MRI",
+        "label": "D",
+        "order_explicit": true,
+        "mean_redundancy": 0.705273
+      },
+      {
+        "item_id": "ovaries_ovarian_cyst_ultrasound_F9bXmCKo-N0_51",
+        "video_id": "F9bXmCKo-N0",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "C",
+        "order_explicit": true,
+        "mean_redundancy": 0.8047
+      },
+      {
+        "item_id": "pleura_pleural_effusion_ultrasound_FzDneTP4DjM_33",
+        "video_id": "FzDneTP4DjM",
+        "system": "respiratory_system",
+        "modality": "ultrasound",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.987188
+      },
+      {
+        "item_id": "thyroid_hyperthyroidism_neck_CT_XR4nOMp_bGA_10",
+        "video_id": "XR4nOMp_bGA",
+        "system": "endocrine_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.351784
+      },
+      {
+        "item_id": "ovaries_ovarian_cyst_ultrasound_YXTr6oGyqFM_46",
+        "video_id": "YXTr6oGyqFM",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.732445
+      },
+      {
+        "item_id": "lymph_nodes_lymphoma_CT_cbt-7g0Cljk_9",
+        "video_id": "cbt-7g0Cljk",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "CT",
+        "label": "F",
+        "order_explicit": true,
+        "mean_redundancy": 0.467412
+      },
+      {
+        "item_id": "pancreas_pancreatic_cancer_CT_gKiG7CndXpU_0",
+        "video_id": "gKiG7CndXpU",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.659874
+      },
+      {
+        "item_id": "trachea_bronchi_bronchial_asthma_bronchography_mhyPt2JDGo8_15",
+        "video_id": "mhyPt2JDGo8",
+        "system": "respiratory_system",
+        "modality": "other",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.237975
+      },
+      {
+        "item_id": "bladder_urinary_tract_infection_ultrasound_r_UayGdiETE_10",
+        "video_id": "r_UayGdiETE",
+        "system": "urinary_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.701331
+      },
+      {
+        "item_id": "brain_traumatic_brain_injury_CT_uQdiKGUHnNE_34",
+        "video_id": "uQdiKGUHnNE",
+        "system": "central_nervous_system",
+        "modality": "CT",
+        "label": "D",
+        "order_explicit": true,
+        "mean_redundancy": 0.145832
+      },
+      {
+        "item_id": "lymph_nodes_lymphadenitis_ultrasound_uVjkCS95wl4_8",
+        "video_id": "uVjkCS95wl4",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "ultrasound",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.732949
+      },
+      {
+        "item_id": "kidneys_renal_cell_carcinoma_MRI_x6Wk0I-MVkY_61",
+        "video_id": "x6Wk0I-MVkY",
+        "system": "urinary_system",
+        "modality": "MRI",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.375955
+      },
+      {
+        "item_id": "lung_pneumonia_chest_radiograph_xaz0Uo0SIL4_63",
+        "video_id": "xaz0Uo0SIL4",
+        "system": "respiratory_system",
+        "modality": "X-ray",
+        "label": "B",
+        "order_explicit": true,
+        "mean_redundancy": 0.899604
+      },
+      {
+        "item_id": "lung_chronic_obstructive_pulmonary_disease_CT_y0CB6Ko_QF4_32",
+        "video_id": "y0CB6Ko_QF4",
+        "system": "respiratory_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.709578
+      }
+    ],
+    "test": [
+      {
+        "item_id": "uterus_adenomyosis_pelvic_MRI_1LF4S6GbkGk_36",
+        "video_id": "1LF4S6GbkGk",
+        "system": "reproductive_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.885602
+      },
+      {
+        "item_id": "esophagus_esophageal_cancer_CT_2CZ-aaJdpqc_1",
+        "video_id": "2CZ-aaJdpqc",
+        "system": "digestive_system",
+        "modality": "CT",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.211316
+      },
+      {
+        "item_id": "pancreas_(endocrine)_insulinoma_CT_54SV29gkM7Y_21",
+        "video_id": "54SV29gkM7Y",
+        "system": "endocrine_system",
+        "modality": "CT",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.732535
+      },
+      {
+        "item_id": "vagina_vaginal_prolapse_transvaginal_ultrasound_6V-aAFVfiJk_123",
+        "video_id": "6V-aAFVfiJk",
+        "system": "reproductive_system",
+        "modality": "ultrasound",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.46132
+      },
+      {
+        "item_id": "lung_pulmonary_embolism_CT_angiography_6lmRLPyq73k_37",
+        "video_id": "6lmRLPyq73k",
+        "system": "respiratory_system",
+        "modality": "CT",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.870972
+      },
+      {
+        "item_id": "brain_brain_tumor_MRI_99Doo76gNmM_12",
+        "video_id": "99Doo76gNmM",
+        "system": "central_nervous_system",
+        "modality": "MRI",
+        "label": "B",
+        "order_explicit": false,
+        "mean_redundancy": 0.61029
+      },
+      {
+        "item_id": "uterus_adenomyosis_pelvic_MRI_FBgyxgPg0nI_11",
+        "video_id": "FBgyxgPg0nI",
+        "system": "reproductive_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.889991
+      },
+      {
+        "item_id": "pituitary_gland_pituitary_adenoma_MRI_GqrBZByYHAk_70",
+        "video_id": "GqrBZByYHAk",
+        "system": "endocrine_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.168533
+      },
+      {
+        "item_id": "eyes_retinal_detachment_ultrasound_KehlwMBlXCg_0",
+        "video_id": "KehlwMBlXCg",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "ultrasound",
+        "label": "E",
+        "order_explicit": false,
+        "mean_redundancy": 0.535399
+      },
+      {
+        "item_id": "kidneys_renal_cell_carcinoma_MRI_X_JyJaMEl80_57",
+        "video_id": "X_JyJaMEl80",
+        "system": "urinary_system",
+        "modality": "MRI",
+        "label": "C",
+        "order_explicit": false,
+        "mean_redundancy": 0.811508
+      },
+      {
+        "item_id": "esophagus_gastroesophageal_reflux_esophagram_fHJLeDkJmKk_20",
+        "video_id": "fHJLeDkJmKk",
+        "system": "digestive_system",
+        "modality": "other",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.299203
+      },
+      {
+        "item_id": "brain_brain_tumor_MRI_mL3w0e9dAj4_3",
+        "video_id": "mL3w0e9dAj4",
+        "system": "central_nervous_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.776807
+      },
+      {
+        "item_id": "lung_pneumonia_chest_radiograph_o5czh4JM0Ho_46",
+        "video_id": "o5czh4JM0Ho",
+        "system": "respiratory_system",
+        "modality": "X-ray",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.77853
+      },
+      {
+        "item_id": "joints_rheumatoid_arthritis_MRI_t-UGY0PXKGM_45",
+        "video_id": "t-UGY0PXKGM",
+        "system": "musculoskeletal_system",
+        "modality": "MRI",
+        "label": "A",
+        "order_explicit": false,
+        "mean_redundancy": 0.937013
+      },
+      {
+        "item_id": "breast_breast_cancer_mammography_xYTv_1Wrr40_0",
+        "video_id": "xYTv_1Wrr40",
+        "system": "auxiliary_systems_and_tissues",
+        "modality": "X-ray",
+        "label": "A",
+        "order_explicit": true,
+        "mean_redundancy": 0.719258
+      }
+    ]
+  }
+}

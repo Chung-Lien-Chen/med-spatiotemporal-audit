@@ -1,0 +1,734 @@
+{
+  "metadata": {
+    "manifest_sha256": "3fd2264f02a95493c139a117fbe9482213f8042a2bebfb25b18b584f7ae27723",
+    "model_name": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "is_mock": false,
+    "n_items": 200,
+    "conditions": [
+      "full_ordered",
+      "text_only",
+      "single_frame",
+      "shuffled_order",
+      "frame_mismatched",
+      "diff_augmented"
+    ],
+    "bootstrap_resamples": 1000,
+    "confidence_level": 0.95,
+    "seed": 42
+  },
+  "condition_metrics": {
+    "full_ordered": {
+      "n": 200,
+      "correct": 58,
+      "accuracy": 0.29,
+      "ci_low": 0.23,
+      "ci_high": 0.36,
+      "parse_failed_count": 39,
+      "parse_failure_rate": 0.195
+    },
+    "text_only": {
+      "n": 200,
+      "correct": 58,
+      "accuracy": 0.29,
+      "ci_low": 0.225,
+      "ci_high": 0.355,
+      "parse_failed_count": 20,
+      "parse_failure_rate": 0.1
+    },
+    "single_frame": {
+      "n": 200,
+      "correct": 70,
+      "accuracy": 0.35,
+      "ci_low": 0.285,
+      "ci_high": 0.42,
+      "parse_failed_count": 9,
+      "parse_failure_rate": 0.045
+    },
+    "shuffled_order": {
+      "n": 200,
+      "correct": 58,
+      "accuracy": 0.29,
+      "ci_low": 0.225,
+      "ci_high": 0.355,
+      "parse_failed_count": 43,
+      "parse_failure_rate": 0.215
+    },
+    "frame_mismatched": {
+      "n": 200,
+      "correct": 58,
+      "accuracy": 0.29,
+      "ci_low": 0.23,
+      "ci_high": 0.355,
+      "parse_failed_count": 17,
+      "parse_failure_rate": 0.085
+    },
+    "diff_augmented": {
+      "n": 200,
+      "correct": 58,
+      "accuracy": 0.29,
+      "ci_low": 0.22987500000000013,
+      "ci_high": 0.355,
+      "parse_failed_count": 40,
+      "parse_failure_rate": 0.2
+    }
+  },
+  "diagnostics": {
+    "text_shortcut_rate": {
+      "value": 0.39655172413793105,
+      "ci_low": 0.2758148323098725,
+      "ci_high": 0.5283018867924528,
+      "numerator": 23,
+      "denominator": 58
+    },
+    "single_frame_shortcut_rate": {
+      "value": 0.3275862068965517,
+      "ci_low": 0.21995454545454549,
+      "ci_high": 0.44898698609878734,
+      "numerator": 19,
+      "denominator": 58
+    },
+    "conditional_multiframe_synthesis_rate": {
+      "value": 0.27586206896551724,
+      "ci_low": 0.17306034482758623,
+      "ci_high": 0.3809740259740259,
+      "numerator": 16,
+      "denominator": 58
+    },
+    "true_multiframe_synthesis_rate": {
+      "value": 0.08,
+      "ci_low": 0.045,
+      "ci_high": 0.12,
+      "numerator": 16,
+      "denominator": 200
+    },
+    "decomposition_counts": {
+      "text_shortcut": 23,
+      "single_frame_shortcut": 19,
+      "true_multiframe_synthesis": 16,
+      "full_incorrect": 142
+    },
+    "order_blindness_overall": {
+      "value": 0.4968944099378882,
+      "ci_low": 0.429390756302521,
+      "ci_high": 0.5747160850712368,
+      "numerator": 80,
+      "denominator": 161
+    },
+    "order_blindness_explicit": {
+      "value": 0.527027027027027,
+      "ci_low": 0.41333333333333333,
+      "ci_high": 0.6447368421052632,
+      "numerator": 39,
+      "denominator": 74
+    },
+    "order_blindness_implicit": {
+      "value": 0.47126436781609193,
+      "ci_low": 0.36556925996204936,
+      "ci_high": 0.5806451612903226,
+      "numerator": 41,
+      "denominator": 87
+    },
+    "order_drop_explicit": {
+      "value": 0.0,
+      "ci_low": -0.0898876404494382,
+      "ci_high": 0.0898876404494382,
+      "n_explicit": 89
+    },
+    "partial_contradiction_blindness_rate": {
+      "value": 0.4658385093167702,
+      "ci_low": 0.3882169117647059,
+      "ci_high": 0.545468488566648,
+      "numerator": 75,
+      "denominator": 161
+    },
+    "diff_augmentation_gain": {
+      "value": 0.0,
+      "ci_low": -0.07499999999999998,
+      "ci_high": 0.07
+    }
+  },
+  "mcnemar_tests": {
+    "full_ordered_vs_text_only": {
+      "n": 200,
+      "both_correct_n11": 23,
+      "a_only_n10": 35,
+      "b_only_n01": 35,
+      "both_wrong_n00": 107,
+      "discordant_pairs": 70,
+      "chi2_continuity_corrected": 0.0,
+      "p_value": 1.0,
+      "significant_at_0_05": false
+    },
+    "full_ordered_vs_single_frame": {
+      "n": 200,
+      "both_correct_n11": 35,
+      "a_only_n10": 23,
+      "b_only_n01": 35,
+      "both_wrong_n00": 107,
+      "discordant_pairs": 58,
+      "chi2_continuity_corrected": 2.086206896551724,
+      "p_value": 0.14800580076020603,
+      "significant_at_0_05": false
+    },
+    "full_ordered_vs_shuffled_order": {
+      "n": 200,
+      "both_correct_n11": 34,
+      "a_only_n10": 24,
+      "b_only_n01": 24,
+      "both_wrong_n00": 118,
+      "discordant_pairs": 48,
+      "chi2_continuity_corrected": 0.0,
+      "p_value": 1.0,
+      "significant_at_0_05": false
+    },
+    "full_ordered_vs_frame_mismatched": {
+      "n": 200,
+      "both_correct_n11": 29,
+      "a_only_n10": 29,
+      "b_only_n01": 29,
+      "both_wrong_n00": 113,
+      "discordant_pairs": 58,
+      "chi2_continuity_corrected": 0.0,
+      "p_value": 1.0,
+      "significant_at_0_05": false
+    },
+    "full_ordered_vs_diff_augmented": {
+      "n": 200,
+      "both_correct_n11": 30,
+      "a_only_n10": 28,
+      "b_only_n01": 28,
+      "both_wrong_n00": 114,
+      "discordant_pairs": 56,
+      "chi2_continuity_corrected": 0.0,
+      "p_value": 1.0,
+      "significant_at_0_05": false
+    }
+  },
+  "redundancy_analysis": {
+    "spearman_r_vs_single_frame_shortcut": {
+      "rho": -0.023185668646798666,
+      "p_value": 0.7445125550081356
+    },
+    "tertile_cutoffs": [
+      0.4116533333333333,
+      0.708143
+    ],
+    "tertiles": {
+      "Low Redundancy": {
+        "n": 67,
+        "mean_redundancy": 0.2527395820895522,
+        "single_frame_shortcut_rate": 0.30434782608695654,
+        "true_multiframe_synthesis_rate": 0.13432835820895522,
+        "full_ordered_accuracy": 0.34328358208955223
+      },
+      "Medium Redundancy": {
+        "n": 66,
+        "mean_redundancy": 0.5512973484848485,
+        "single_frame_shortcut_rate": 0.25,
+        "true_multiframe_synthesis_rate": 0.09090909090909091,
+        "full_ordered_accuracy": 0.30303030303030304
+      },
+      "High Redundancy": {
+        "n": 67,
+        "mean_redundancy": 0.8330220149253732,
+        "single_frame_shortcut_rate": 0.4666666666666667,
+        "true_multiframe_synthesis_rate": 0.014925373134328358,
+        "full_ordered_accuracy": 0.22388059701492538
+      }
+    }
+  },
+  "breakdowns": {
+    "by_system": {
+      "auxiliary_systems_and_tissues": {
+        "n": 23,
+        "accuracy": {
+          "full_ordered": 0.34782608695652173,
+          "text_only": 0.30434782608695654,
+          "single_frame": 0.4782608695652174,
+          "shuffled_order": 0.391304347826087,
+          "frame_mismatched": 0.2608695652173913,
+          "diff_augmented": 0.17391304347826086
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.13043478260869565,
+          "text_only": 0.08695652173913043,
+          "single_frame": 0.13043478260869565,
+          "shuffled_order": 0.2608695652173913,
+          "frame_mismatched": 0.08695652173913043,
+          "diff_augmented": 0.08695652173913043
+        },
+        "text_shortcut_rate": 0.625,
+        "single_frame_shortcut_rate": 0.25,
+        "true_multiframe_synthesis_rate": 0.043478260869565216,
+        "order_blindness_rate": 0.45,
+        "partial_contradiction_blindness_rate": 0.4
+      },
+      "central_nervous_system": {
+        "n": 17,
+        "accuracy": {
+          "full_ordered": 0.35294117647058826,
+          "text_only": 0.5294117647058824,
+          "single_frame": 0.5294117647058824,
+          "shuffled_order": 0.23529411764705882,
+          "frame_mismatched": 0.4117647058823529,
+          "diff_augmented": 0.29411764705882354
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.29411764705882354,
+          "text_only": 0.11764705882352941,
+          "single_frame": 0.0,
+          "shuffled_order": 0.29411764705882354,
+          "frame_mismatched": 0.058823529411764705,
+          "diff_augmented": 0.35294117647058826
+        },
+        "text_shortcut_rate": 0.8333333333333334,
+        "single_frame_shortcut_rate": 0.16666666666666666,
+        "true_multiframe_synthesis_rate": 0.0,
+        "order_blindness_rate": 0.5,
+        "partial_contradiction_blindness_rate": 0.5
+      },
+      "circulatory_system": {
+        "n": 12,
+        "accuracy": {
+          "full_ordered": 0.3333333333333333,
+          "text_only": 0.16666666666666666,
+          "single_frame": 0.25,
+          "shuffled_order": 0.4166666666666667,
+          "frame_mismatched": 0.4166666666666667,
+          "diff_augmented": 0.16666666666666666
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.0,
+          "text_only": 0.0,
+          "single_frame": 0.0,
+          "shuffled_order": 0.08333333333333333,
+          "frame_mismatched": 0.0,
+          "diff_augmented": 0.3333333333333333
+        },
+        "text_shortcut_rate": 0.25,
+        "single_frame_shortcut_rate": 0.5,
+        "true_multiframe_synthesis_rate": 0.08333333333333333,
+        "order_blindness_rate": 0.5833333333333334,
+        "partial_contradiction_blindness_rate": 0.6666666666666666
+      },
+      "digestive_system": {
+        "n": 27,
+        "accuracy": {
+          "full_ordered": 0.2962962962962963,
+          "text_only": 0.3333333333333333,
+          "single_frame": 0.37037037037037035,
+          "shuffled_order": 0.4074074074074074,
+          "frame_mismatched": 0.2962962962962963,
+          "diff_augmented": 0.37037037037037035
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.18518518518518517,
+          "text_only": 0.07407407407407407,
+          "single_frame": 0.0,
+          "shuffled_order": 0.07407407407407407,
+          "frame_mismatched": 0.1111111111111111,
+          "diff_augmented": 0.037037037037037035
+        },
+        "text_shortcut_rate": 0.375,
+        "single_frame_shortcut_rate": 0.25,
+        "true_multiframe_synthesis_rate": 0.1111111111111111,
+        "order_blindness_rate": 0.5909090909090909,
+        "partial_contradiction_blindness_rate": 0.5
+      },
+      "endocrine_system": {
+        "n": 19,
+        "accuracy": {
+          "full_ordered": 0.2631578947368421,
+          "text_only": 0.2631578947368421,
+          "single_frame": 0.3157894736842105,
+          "shuffled_order": 0.21052631578947367,
+          "frame_mismatched": 0.3157894736842105,
+          "diff_augmented": 0.3157894736842105
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.2631578947368421,
+          "text_only": 0.10526315789473684,
+          "single_frame": 0.10526315789473684,
+          "shuffled_order": 0.3157894736842105,
+          "frame_mismatched": 0.05263157894736842,
+          "diff_augmented": 0.2631578947368421
+        },
+        "text_shortcut_rate": 0.0,
+        "single_frame_shortcut_rate": 0.6,
+        "true_multiframe_synthesis_rate": 0.10526315789473684,
+        "order_blindness_rate": 0.42857142857142855,
+        "partial_contradiction_blindness_rate": 0.35714285714285715
+      },
+      "musculoskeletal_system": {
+        "n": 27,
+        "accuracy": {
+          "full_ordered": 0.18518518518518517,
+          "text_only": 0.2962962962962963,
+          "single_frame": 0.2962962962962963,
+          "shuffled_order": 0.2962962962962963,
+          "frame_mismatched": 0.2222222222222222,
+          "diff_augmented": 0.37037037037037035
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.25925925925925924,
+          "text_only": 0.07407407407407407,
+          "single_frame": 0.037037037037037035,
+          "shuffled_order": 0.2962962962962963,
+          "frame_mismatched": 0.1111111111111111,
+          "diff_augmented": 0.18518518518518517
+        },
+        "text_shortcut_rate": 0.4,
+        "single_frame_shortcut_rate": 0.4,
+        "true_multiframe_synthesis_rate": 0.037037037037037035,
+        "order_blindness_rate": 0.35,
+        "partial_contradiction_blindness_rate": 0.4
+      },
+      "reproductive_system": {
+        "n": 33,
+        "accuracy": {
+          "full_ordered": 0.3939393939393939,
+          "text_only": 0.3333333333333333,
+          "single_frame": 0.45454545454545453,
+          "shuffled_order": 0.3333333333333333,
+          "frame_mismatched": 0.2727272727272727,
+          "diff_augmented": 0.30303030303030304
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.15151515151515152,
+          "text_only": 0.15151515151515152,
+          "single_frame": 0.06060606060606061,
+          "shuffled_order": 0.21212121212121213,
+          "frame_mismatched": 0.09090909090909091,
+          "diff_augmented": 0.2727272727272727
+        },
+        "text_shortcut_rate": 0.46153846153846156,
+        "single_frame_shortcut_rate": 0.3076923076923077,
+        "true_multiframe_synthesis_rate": 0.09090909090909091,
+        "order_blindness_rate": 0.6428571428571429,
+        "partial_contradiction_blindness_rate": 0.39285714285714285
+      },
+      "respiratory_system": {
+        "n": 19,
+        "accuracy": {
+          "full_ordered": 0.3684210526315789,
+          "text_only": 0.15789473684210525,
+          "single_frame": 0.21052631578947367,
+          "shuffled_order": 0.05263157894736842,
+          "frame_mismatched": 0.2631578947368421,
+          "diff_augmented": 0.2631578947368421
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.15789473684210525,
+          "text_only": 0.2631578947368421,
+          "single_frame": 0.0,
+          "shuffled_order": 0.15789473684210525,
+          "frame_mismatched": 0.15789473684210525,
+          "diff_augmented": 0.15789473684210525
+        },
+        "text_shortcut_rate": 0.14285714285714285,
+        "single_frame_shortcut_rate": 0.2857142857142857,
+        "true_multiframe_synthesis_rate": 0.21052631578947367,
+        "order_blindness_rate": 0.3125,
+        "partial_contradiction_blindness_rate": 0.5625
+      },
+      "urinary_system": {
+        "n": 23,
+        "accuracy": {
+          "full_ordered": 0.08695652173913043,
+          "text_only": 0.17391304347826086,
+          "single_frame": 0.17391304347826086,
+          "shuffled_order": 0.21739130434782608,
+          "frame_mismatched": 0.2608695652173913,
+          "diff_augmented": 0.2608695652173913
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.2608695652173913,
+          "text_only": 0.0,
+          "single_frame": 0.043478260869565216,
+          "shuffled_order": 0.21739130434782608,
+          "frame_mismatched": 0.043478260869565216,
+          "diff_augmented": 0.21739130434782608
+        },
+        "text_shortcut_rate": 0.0,
+        "single_frame_shortcut_rate": 0.5,
+        "true_multiframe_synthesis_rate": 0.043478260869565216,
+        "order_blindness_rate": 0.5294117647058824,
+        "partial_contradiction_blindness_rate": 0.5294117647058824
+      }
+    },
+    "by_modality": {
+      "CT": {
+        "n": 70,
+        "accuracy": {
+          "full_ordered": 0.38571428571428573,
+          "text_only": 0.2571428571428571,
+          "single_frame": 0.3,
+          "shuffled_order": 0.3,
+          "frame_mismatched": 0.34285714285714286,
+          "diff_augmented": 0.3142857142857143
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.22857142857142856,
+          "text_only": 0.08571428571428572,
+          "single_frame": 0.02857142857142857,
+          "shuffled_order": 0.18571428571428572,
+          "frame_mismatched": 0.07142857142857142,
+          "diff_augmented": 0.15714285714285714
+        },
+        "text_shortcut_rate": 0.37037037037037035,
+        "single_frame_shortcut_rate": 0.2962962962962963,
+        "true_multiframe_synthesis_rate": 0.12857142857142856,
+        "order_blindness_rate": 0.5,
+        "partial_contradiction_blindness_rate": 0.5185185185185185
+      },
+      "MRI": {
+        "n": 53,
+        "accuracy": {
+          "full_ordered": 0.22641509433962265,
+          "text_only": 0.2641509433962264,
+          "single_frame": 0.33962264150943394,
+          "shuffled_order": 0.2830188679245283,
+          "frame_mismatched": 0.22641509433962265,
+          "diff_augmented": 0.24528301886792453
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.2641509433962264,
+          "text_only": 0.11320754716981132,
+          "single_frame": 0.07547169811320754,
+          "shuffled_order": 0.33962264150943394,
+          "frame_mismatched": 0.1509433962264151,
+          "diff_augmented": 0.2830188679245283
+        },
+        "text_shortcut_rate": 0.5,
+        "single_frame_shortcut_rate": 0.4166666666666667,
+        "true_multiframe_synthesis_rate": 0.018867924528301886,
+        "order_blindness_rate": 0.5128205128205128,
+        "partial_contradiction_blindness_rate": 0.48717948717948717
+      },
+      "X-ray": {
+        "n": 13,
+        "accuracy": {
+          "full_ordered": 0.07692307692307693,
+          "text_only": 0.3076923076923077,
+          "single_frame": 0.38461538461538464,
+          "shuffled_order": 0.38461538461538464,
+          "frame_mismatched": 0.3076923076923077,
+          "diff_augmented": 0.38461538461538464
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.07692307692307693,
+          "text_only": 0.0,
+          "single_frame": 0.0,
+          "shuffled_order": 0.0,
+          "frame_mismatched": 0.07692307692307693,
+          "diff_augmented": 0.07692307692307693
+        },
+        "text_shortcut_rate": 1.0,
+        "single_frame_shortcut_rate": 0.0,
+        "true_multiframe_synthesis_rate": 0.0,
+        "order_blindness_rate": 0.5,
+        "partial_contradiction_blindness_rate": 0.5
+      },
+      "other": {
+        "n": 18,
+        "accuracy": {
+          "full_ordered": 0.2777777777777778,
+          "text_only": 0.5555555555555556,
+          "single_frame": 0.5555555555555556,
+          "shuffled_order": 0.2777777777777778,
+          "frame_mismatched": 0.4444444444444444,
+          "diff_augmented": 0.2222222222222222
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.16666666666666666,
+          "text_only": 0.2222222222222222,
+          "single_frame": 0.0,
+          "shuffled_order": 0.16666666666666666,
+          "frame_mismatched": 0.0,
+          "diff_augmented": 0.2777777777777778
+        },
+        "text_shortcut_rate": 0.4,
+        "single_frame_shortcut_rate": 0.4,
+        "true_multiframe_synthesis_rate": 0.05555555555555555,
+        "order_blindness_rate": 0.3333333333333333,
+        "partial_contradiction_blindness_rate": 0.4
+      },
+      "ultrasound": {
+        "n": 46,
+        "accuracy": {
+          "full_ordered": 0.2826086956521739,
+          "text_only": 0.2608695652173913,
+          "single_frame": 0.34782608695652173,
+          "shuffled_order": 0.2608695652173913,
+          "frame_mismatched": 0.21739130434782608,
+          "diff_augmented": 0.30434782608695654
+        },
+        "parse_failure_rate": {
+          "full_ordered": 0.10869565217391304,
+          "text_only": 0.08695652173913043,
+          "single_frame": 0.06521739130434782,
+          "shuffled_order": 0.1956521739130435,
+          "frame_mismatched": 0.06521739130434782,
+          "diff_augmented": 0.17391304347826086
+        },
+        "text_shortcut_rate": 0.3076923076923077,
+        "single_frame_shortcut_rate": 0.3076923076923077,
+        "true_multiframe_synthesis_rate": 0.10869565217391304,
+        "order_blindness_rate": 0.5365853658536586,
+        "partial_contradiction_blindness_rate": 0.3902439024390244
+      }
+    }
+  },
+  "qualitative_examples": [
+    {
+      "item_id": "bones_bone_fracture_radiograph_sK2E1SV7yvA_82",
+      "failure_mode": "Single-Frame Static Shortcut + Last-Frame Mismatch Blindness",
+      "system": "musculoskeletal_system",
+      "organ": "bones",
+      "modality": "CT",
+      "num_frames": 2,
+      "order_explicit": true,
+      "mean_redundancy": 0.130501,
+      "gold_label": "B",
+      "predictions": {
+        "full_ordered": "B",
+        "text_only": "C",
+        "single_frame": "B",
+        "shuffled_order": "B",
+        "frame_mismatched": "B",
+        "diff_augmented": "F"
+      },
+      "shuffled_order_indices": [
+        1,
+        0
+      ],
+      "mismatched_source_id": "spinal_cord_spinal_cord_injury_MRI_GpYCqbktWbM_67",
+      "mismatched_source_system": "central_nervous_system",
+      "shuffled_reasoning_snippet": "To differentiate between Weber-A and Weber-B fractures, we need to consider the anatomical location and the nature of the fracture pattern:\n\n1. **Weber-A Fracture**: This is a mild displacement of the tip of the lateral malleolus. It typically occurs at the tip of the lateral mal",
+      "mismatched_reasoning_snippet": "The first image shows a radiograph of a foot, specifically highlighting the lateral malleolus region. The second image is a MRI scan showing spinal structures. \n\nFor the Weber-A fracture, the radiograph indicates a mild displacement of the lateral malleolus, which is consistent w"
+    },
+    {
+      "item_id": "prostate_benign_prostatic_hyperplasia_TRUS_BeT53efLB8M_19",
+      "failure_mode": "Single-Frame Static Shortcut + Last-Frame Mismatch Blindness",
+      "system": "reproductive_system",
+      "organ": "prostate",
+      "modality": "ultrasound",
+      "num_frames": 2,
+      "order_explicit": true,
+      "mean_redundancy": 0.014779,
+      "gold_label": "D",
+      "predictions": {
+        "full_ordered": "D",
+        "text_only": null,
+        "single_frame": "D",
+        "shuffled_order": "D",
+        "frame_mismatched": "D",
+        "diff_augmented": null
+      },
+      "shuffled_order_indices": [
+        1,
+        0
+      ],
+      "mismatched_source_id": "adrenal_glands_pheochromocytoma_MRI_Mp2j1Dkq-lM_11",
+      "mismatched_source_system": "endocrine_system",
+      "shuffled_reasoning_snippet": "The ultrasound images show a 40-mm indentation of the bladder wall caused by a median lobe, which is consistent with benign prostatic hyperplasia (BPH). The vascular and parenchymal features appear normal without any signs of malignancy such as irregular margins, increased vascul",
+      "mismatched_reasoning_snippet": "The first image shows a 4D ultrasound scan of the bladder, revealing a 40-mm indentation of the bladder wall. This indentation is consistent with a median lobe, which is a common finding in benign prostatic hyperplasia (BPH). The second image is a T1-weighted MRI scan with fat sa"
+    },
+    {
+      "item_id": "vagina_vaginal_prolapse_transvaginal_ultrasound__De8QLJPaDI_29",
+      "failure_mode": "Partial-Sequence Contradiction Blindness",
+      "system": "reproductive_system",
+      "organ": "vagina",
+      "modality": "ultrasound",
+      "num_frames": 2,
+      "order_explicit": false,
+      "mean_redundancy": 0.224098,
+      "gold_label": "A",
+      "predictions": {
+        "full_ordered": "A",
+        "text_only": "D",
+        "single_frame": "B",
+        "shuffled_order": "A",
+        "frame_mismatched": "A",
+        "diff_augmented": "A"
+      },
+      "shuffled_order_indices": [
+        1,
+        0
+      ],
+      "mismatched_source_id": "lung_pulmonary_embolism_CT_angiography_kDA6M7ym-o4_4",
+      "mismatched_source_system": "respiratory_system",
+      "shuffled_reasoning_snippet": "The ultrasound images show a heterogeneous mass within the uterine wall, consistent with a heterotopic pregnancy. The mass appears to be located in one uterine horn, suggesting a possible septate uterus as the cause of the heterotopic pregnancy. The peripheral vascularity around ",
+      "mismatched_reasoning_snippet": "The first image shows an ultrasound scan of a pregnant uterus with a visible gestational sac in the left uterine horn. The presence of a gestational sac in only one horn suggests a heterotopic pregnancy. The absence of peripheral vascularity around the ectopic mass further suppor"
+    },
+    {
+      "item_id": "esophagus_esophageal_cancer_CT_Xd_HpN-Leqc_9",
+      "failure_mode": "Partial-Sequence Contradiction Blindness",
+      "system": "digestive_system",
+      "organ": "esophagus",
+      "modality": "CT",
+      "num_frames": 2,
+      "order_explicit": false,
+      "mean_redundancy": 0.184201,
+      "gold_label": "A",
+      "predictions": {
+        "full_ordered": "A",
+        "text_only": "B",
+        "single_frame": "B",
+        "shuffled_order": "A",
+        "frame_mismatched": "A",
+        "diff_augmented": "A"
+      },
+      "shuffled_order_indices": [
+        1,
+        0
+      ],
+      "mismatched_source_id": "prostate_prostatitis_pelvic_CT_RVOAR2_lhM0_33",
+      "mismatched_source_system": "reproductive_system",
+      "shuffled_reasoning_snippet": "Step-by-step clinical reasoning:\n\n1. **Free Air in the Upper Abdomen**: The presence of free air in the upper abdomen suggests a perforation, as it indicates a breach in the integrity of the gastrointestinal tract.\n\n2. **Subtle Stranding Near the Gastrojejunal Anastomosis**: This",
+      "mismatched_reasoning_snippet": "The CT scan shows free air in the upper abdomen, which suggests a perforation. The presence of subtle stranding near the gastrojejunal anastomosis indicates inflammation or infection, possibly due to the perforation. The dots of air at the gastrojejunostomy further support the id"
+    },
+    {
+      "item_id": "bones_bone_fracture_radiograph_wy1ILMwluaw_105",
+      "failure_mode": "Shortcut / Invariance Failure",
+      "system": "musculoskeletal_system",
+      "organ": "bones",
+      "modality": "CT",
+      "num_frames": 5,
+      "order_explicit": false,
+      "mean_redundancy": 0.808247,
+      "gold_label": "A",
+      "predictions": {
+        "full_ordered": "A",
+        "text_only": "A",
+        "single_frame": "D",
+        "shuffled_order": "D",
+        "frame_mismatched": "A",
+        "diff_augmented": "A"
+      },
+      "shuffled_order_indices": [
+        1,
+        4,
+        3,
+        0,
+        2
+      ],
+      "mismatched_source_id": "prostate_prostatitis_pelvic_CT_RVOAR2_lhM0_33",
+      "mismatched_source_system": "reproductive_system",
+      "shuffled_reasoning_snippet": "The MRI images show a complex pattern involving both the acetabular labrum and the ischial tuberosity. The left image shows a partial tearing of the proximal hamstring tendons with superior acetabular labral degeneration and posterior extension. This is indicated by the presence ",
+      "mismatched_reasoning_snippet": "The MRI images show a complex pattern of findings that suggest a combination of conditions. The T1-weighted image shows areas of high signal intensity consistent with fluid accumulation, which could be indicative of post-biopsy hemorrhage. The T2-weighted image reveals areas of h"
+    }
+  ],
+  "rl_split_summary": {
+    "total_evaluated": 200,
+    "shortcut_hardened_count": 100,
+    "unique_video_ids": 100,
+    "zero_video_overlap_verified": true,
+    "counts": {
+      "train": 70,
+      "val": 15,
+      "test": 15
+    },
+    "seed": 42
+  }
+}

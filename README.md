@@ -2,7 +2,14 @@
 
 A deterministic, reproducible PyTorch/Python research benchmark implementing **Progressive Spatiotemporal Cue Removal** and **Training-Free Cross-Frame Redundancy Analysis** on multi-frame clinical sequences (`SuhaoYu1020/MedFrameQA`, CC-BY-4.0).
 
-> **Project Selection & Novelty Audit:** See [docs/project_selection_audit.md](docs/project_selection_audit.md) for the independent verification of Prof. Shao-Yuan Lo's 2025–2027 TRAI Lab trajectory, scoop audit (e.g., *MIRAGE* on `MedXpertQA-MM`), 7-dataset comparison matrix, and formal hypotheses H1–H4.
+> **Project Selection & 3-Prospect Comparison:**
+> - [docs/project_selection_audit.md](docs/project_selection_audit.md): Verification of Prof. Shao-Yuan Lo's 2025–2027 TRAI Lab trajectory, scoop audit (*MIRAGE* on `MedXpertQA-MM`), 7-dataset comparison matrix, and hypotheses H1–H4.
+> - [docs/three_prospects_comparison.md](docs/three_prospects_comparison.md): Real NVIDIA L4 empirical comparison across 3 prospects (`Qwen2.5-VL-3B` & `7B`, `0%` parse failures) and final pitch selection.
+>
+> **Verified Real Empirical Highlights (`MedFrameQA`, NVIDIA L4):**
+> - **Dataset Forensics (`N=2,851`):** `539` unique `video_id`s (max `131` Qs/video); blind `longest_option` scores `40.2%` vs. `16.7%` chance ($p = 2.11\times 10^{-195}$).
+> - **Zero-Truncation Choice Logits (`N=200`, `3B` / `7B`):** `full_ordered = 44.5% / 43.0%`, `text_only = 40.5% / 38.5%`, `single_frame = 43.0% / 44.0%`, **True Multi-Frame Synthesis = `6.0% / 5.5%`**, **Order Blindness (Explicit) = `86.5% / 87.6%`**, **Last-Frame Contradiction Blindness = `83.5% / 72.0%`**.
+> - **DRAMA-Med Pruning:** `drama_pruned` cuts `19.2%` visual tokens (`1.19×–1.24×` speedup) with `+0.5%` to `+1.0%` accuracy (`45.0% / 44.0%`).
 
 ## Diagnostic Protocol (6 Paired Conditions)
 
