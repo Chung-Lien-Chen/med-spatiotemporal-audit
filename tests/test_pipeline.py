@@ -380,10 +380,24 @@ def test_checkpoint_resume_no_duplicates(tmp_path: Path) -> None:
     out_p = run_condition_with_checkpointing(runner, pert, "full_ordered", raw_dir, limit=2)
     assert len(out_p.read_text(encoding="utf-8").splitlines()) == 2
 
-    run_condition_with_checkpointing(runner, pert, "full_ordered", raw_dir, limit=None)
+    backup_dir = tmp_path / "drive_backup"
+    gp = {"total": 4, "done": 2, "run_done": 0, "start_time": 0.0}
+    run_condition_with_checkpointing(
+        runner,
+        pert,
+        "full_ordered",
+        raw_dir,
+        limit=None,
+        global_progress=gp,
+        backup_dir=backup_dir,
+    )
     lines = out_p.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 4
     assert [json.loads(ln)["item_id"] for ln in lines] == ["Q-0", "Q-1", "Q-2", "Q-3"]
+    assert gp["done"] == 4
+    assert gp["run_done"] == 2
+    assert (backup_dir / out_p.name).exists()
+    assert len((backup_dir / out_p.name).read_text(encoding="utf-8").splitlines()) == 4
 
 
 # ---------------------------------------------------------------------------

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import time
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
@@ -88,6 +89,7 @@ class HuggingFaceMLLMRunner(BaseMLLMRunner):
         self.do_sample = bool(do_sample)
         self.temperature = float(temperature)
         self.is_mock = False
+        self._step_count = 0
 
         effective_dtype_name = torch_dtype.lower()
         if (
@@ -127,21 +129,36 @@ class HuggingFaceMLLMRunner(BaseMLLMRunner):
         except TypeError:
             self.processor = AutoProcessor.from_pretrained(model_id)
 
-        try:
-            from transformers import AutoModelForImageTextToText
-
+        def _load_model(kwargs_dict: Dict[str, Any]):
             try:
-                self.model = AutoModelForImageTextToText.from_pretrained(model_id, **model_kwargs)
-            except Exception:
-                from transformers import Qwen2_5_VLForConditionalGeneration
+                from transformers import AutoModelForImageTextToText
 
-                self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-                    model_id, **model_kwargs
-                )
-        except ImportError:
-            from transformers import AutoModelForVision2Seq
+                try:
+                    return AutoModelForImageTextToText.from_pretrained(model_id, **kwargs_dict)
+                except Exception:
+                    from transformers import Qwen2_5_VLForConditionalGeneration
 
-            self.model = AutoModelForVision2Seq.from_pretrained(model_id, **model_kwargs)
+                    return Qwen2_5_VLForConditionalGeneration.from_pretrained(
+                        model_id, **kwargs_dict
+                    )
+            except ImportError:
+                from transformers import AutoModelForVision2Seq
+
+                return AutoModelForVision2Seq.from_pretrained(model_id, **kwargs_dict)
+
+        sdpa_kwargs = {**model_kwargs, "attn_implementation": "sdpa"}
+        try:
+            self.model = _load_model(sdpa_kwargs)
+            print(
+                f"[HuggingFaceMLLMRunner] Loaded {model_id} "
+                f"(dtype={effective_dtype_name}, 4bit={load_in_4bit}, attn=sdpa)."
+            )
+        except Exception:
+            self.model = _load_model(model_kwargs)
+            print(
+                f"[HuggingFaceMLLMRunner] Loaded {model_id} "
+                f"(dtype={effective_dtype_name}, 4bit={load_in_4bit}, attn=default)."
+            )
 
         self.model.eval()
 
@@ -175,6 +192,7 @@ class HuggingFaceMLLMRunner(BaseMLLMRunner):
         gen_kwargs: Dict[str, Any] = {
             "max_new_tokens": self.max_new_tokens,
             "do_sample": self.do_sample,
+            "use_cache": True,
         }
         if self.do_sample and self.temperature > 0.0:
             gen_kwargs["temperature"] = self.temperature
@@ -190,7 +208,8 @@ class HuggingFaceMLLMRunner(BaseMLLMRunner):
         result = decoded[0].strip()
 
         del inputs, output_ids, trimmed
-        if self.torch.cuda.is_available():
+        self._step_count += 1
+        if self.torch.cuda.is_available() and (self._step_count % 50 == 0):
             self.torch.cuda.empty_cache()
 
         return result
@@ -411,6 +430,42 @@ def _read_completed_ids(jsonl_path: Path) -> Set[str]:
     return completed
 
 
+def _format_duration(seconds: float) -> str:
+    """Format elapsed/ETA seconds cleanly (e.g., '14m 22s' or '1h 05m')."""
+    secs = max(0, int(round(seconds)))
+    h, rem = divmod(secs, 3600)
+    m, s = divmod(rem, 60)
+    if h > 0:
+        return f"{h}h {m:02d}m"
+    if m > 0:
+        return f"{m}m {s:02d}s"
+    return f"{s}s"
+
+
+def _sync_backup(src_path: Path, backup_dir: Optional[Path]) -> None:
+    """Atomically mirror checkpoint JSONL to an external persistent backup directory (e.g. Drive)."""
+    if backup_dir is None or not src_path.exists():
+        return
+    backup_dir = Path(backup_dir)
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    dst = backup_dir / src_path.name
+    tmp = backup_dir / f"{src_path.name}.part"
+    shutil.copy2(src_path, tmp)
+    tmp.replace(dst)
+
+
+def count_completed_ids(
+    raw_results_dir: Path,
+    model_name: str,
+    condition: str,
+    item_ids: Sequence[str],
+) -> int:
+    """Count how many target item_ids are already checkpointed for a condition."""
+    out_path = Path(raw_results_dir) / f"{sanitize_model_name(model_name)}_{condition}.jsonl"
+    completed = _read_completed_ids(out_path)
+    return sum(1 for iid in item_ids if iid in completed)
+
+
 def run_condition_with_checkpointing(
     runner: BaseMLLMRunner,
     perturbed_items: Sequence[PerturbedItem],
@@ -418,8 +473,10 @@ def run_condition_with_checkpointing(
     raw_results_dir: Path,
     manifest_sha256: str = "",
     limit: Optional[int] = None,
+    global_progress: Optional[Dict[str, Any]] = None,
+    backup_dir: Optional[Path] = None,
 ) -> Path:
-    """Run inference for one condition with immediate per-item JSONL checkpointing."""
+    """Run inference for one condition with immediate JSONL checkpointing and ETA telemetry."""
     raw_results_dir = Path(raw_results_dir)
     raw_results_dir.mkdir(parents=True, exist_ok=True)
     out_path = raw_results_dir / f"{sanitize_model_name(runner.model_name)}_{condition}.jsonl"
@@ -427,18 +484,33 @@ def run_condition_with_checkpointing(
     items_to_run = list(perturbed_items[:limit]) if limit is not None else list(perturbed_items)
     completed_ids = _read_completed_ids(out_path)
     pending = [p for p in items_to_run if p.item_id not in completed_ids]
+    n_total_cond = len(items_to_run)
+    n_done_cond = n_total_cond - len(pending)
 
     if not pending:
-        print(f"[{condition}] All {len(items_to_run)} items already checkpointed in {out_path.name}.")
+        print(
+            f"[{condition}] {n_total_cond}/{n_total_cond} (100.0%) already checkpointed in {out_path.name}.",
+            flush=True,
+        )
+        _sync_backup(out_path, backup_dir)
         return out_path
 
     print(
-        f"[{condition}] Resuming {len(pending)}/{len(items_to_run)} pending items "
-        f"(skipping {len(items_to_run) - len(pending)} completed) -> {out_path.name}"
+        f"[{condition}] Resuming {len(pending)}/{n_total_cond} pending items "
+        f"({n_done_cond}/{n_total_cond} done, {n_done_cond / max(1, n_total_cond) * 100:.1f}%) -> {out_path.name}",
+        flush=True,
     )
 
+    cond_start = time.perf_counter()
+    pbar = tqdm(
+        pending,
+        desc=f"{runner.model_name} | {condition}",
+        unit="item",
+        initial=n_done_cond,
+        total=n_total_cond,
+    )
     with out_path.open("a", encoding="utf-8", newline="\n") as out_f:
-        for p_item in tqdm(pending, desc=f"{runner.model_name} | {condition}", unit="item"):
+        for step_idx, p_item in enumerate(pbar, start=1):
             prompt = build_prompt(p_item)
             t0 = time.perf_counter()
             raw_response = runner.generate(p_item, prompt)
@@ -480,4 +552,47 @@ def run_condition_with_checkpointing(
             out_f.write(json.dumps(record, ensure_ascii=False) + "\n")
             out_f.flush()
 
+            curr_done = n_done_cond + step_idx
+            cond_elapsed = time.perf_counter() - cond_start
+            sec_per_item = cond_elapsed / step_idx
+            cond_eta_s = sec_per_item * (len(pending) - step_idx)
+
+            overall_str = ""
+            total_eta_s = cond_eta_s
+            if global_progress is not None:
+                global_progress["done"] += 1
+                global_progress["run_done"] += 1
+                g_total = max(1, int(global_progress["total"]))
+                g_done = int(global_progress["done"])
+                g_rem = max(0, g_total - g_done)
+                g_elapsed = time.perf_counter() - float(global_progress["start_time"])
+                g_rate = g_elapsed / max(1, int(global_progress["run_done"]))
+                total_eta_s = g_rate * g_rem
+                overall_str = (
+                    f" | Overall: {g_done}/{g_total} ({g_done / g_total * 100:.1f}%)"
+                    f" | Total ETA: {_format_duration(total_eta_s)}"
+                )
+
+            pbar.set_postfix_str(
+                f"{sec_per_item:.2f}s/it, ETA {_format_duration(total_eta_s)}", refresh=False
+            )
+
+            # Periodic Drive backup & plain-text ETA log (after item 5 for early check, then every 20)
+            if (step_idx == 5 and not runner.is_mock) or (step_idx % 25 == 0):
+                _sync_backup(out_path, backup_dir)
+
+            if (step_idx == 5 and len(pending) >= 10) or (step_idx % 20 == 0) or (step_idx == len(pending)):
+                print(
+                    f"[{condition}] {curr_done}/{n_total_cond} ({curr_done / max(1, n_total_cond) * 100:.1f}%)"
+                    f" | {sec_per_item:.2f}s/item | Cond ETA: {_format_duration(cond_eta_s)}{overall_str}",
+                    flush=True,
+                )
+                if step_idx == 5 and not runner.is_mock and total_eta_s > 2700:
+                    print(
+                        f"[WARN] Projected total runtime is {_format_duration(total_eta_s)} (>45m). "
+                        "Ensure Drive backup is enabled or pass --limit 50 / native float16 without 4-bit for faster runs.",
+                        flush=True,
+                    )
+
+    _sync_backup(out_path, backup_dir)
     return out_path

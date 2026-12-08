@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -12,7 +13,12 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.data_loader import load_config, load_manifest, resolve_repo_path, verify_manifest_checksum
-from src.model_runner import HuggingFaceMLLMRunner, MockMLLMRunner, run_condition_with_checkpointing
+from src.model_runner import (
+    HuggingFaceMLLMRunner,
+    MockMLLMRunner,
+    count_completed_ids,
+    run_condition_with_checkpointing,
+)
 from src.perturbations import CONDITIONS, build_all_perturbations, write_perturbation_audit
 
 
@@ -59,6 +65,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--mock", action="store_true", help="Run deterministic CPU mock inference.")
     parser.add_argument("--limit", type=int, default=None, help="Optional cap per condition.")
+    parser.add_argument(
+        "--backup-dir",
+        type=Path,
+        default=None,
+        help="Optional persistent backup directory (e.g. Google Drive) to mirror JSONL checkpoints.",
+    )
     return parser.parse_args()
 
 
@@ -121,6 +133,32 @@ def main() -> None:
         )
 
     raw_results_dir = resolve_repo_path(repo_root, eval_cfg["results_dir"]) / "raw"
+
+    total_items = 0
+    done_items = 0
+    for cond in conditions:
+        subset = perturbed[cond][: args.limit] if args.limit is not None else perturbed[cond]
+        total_items += len(subset)
+        done_items += count_completed_ids(
+            raw_results_dir, runner.model_name, cond, [p.item_id for p in subset]
+        )
+
+    pending_items = total_items - done_items
+    print(
+        f"Evaluation queue: {done_items}/{total_items} already completed "
+        f"({done_items / max(1, total_items) * 100:.1f}%), {pending_items} pending across {len(conditions)} conditions.",
+        flush=True,
+    )
+    if args.backup_dir:
+        print(f"Persistent checkpoint mirror enabled -> {args.backup_dir}", flush=True)
+
+    global_progress = {
+        "total": total_items,
+        "done": done_items,
+        "run_done": 0,
+        "start_time": time.perf_counter(),
+    }
+
     for cond in conditions:
         out_path = run_condition_with_checkpointing(
             runner=runner,
@@ -129,8 +167,10 @@ def main() -> None:
             raw_results_dir=raw_results_dir,
             manifest_sha256=manifest_sha256,
             limit=args.limit,
+            global_progress=global_progress,
+            backup_dir=args.backup_dir,
         )
-        print(f"Completed '{cond}' -> {out_path}")
+        print(f"Completed '{cond}' -> {out_path}", flush=True)
 
 
 if __name__ == "__main__":
