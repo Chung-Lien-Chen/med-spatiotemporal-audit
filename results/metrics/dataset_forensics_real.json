@@ -1,0 +1,126 @@
+{
+  "dataset": "SuhaoYu1020/MedFrameQA (test)",
+  "video_clustering": {
+    "total_questions": 2851,
+    "unique_video_ids": 539,
+    "videos_with_multiple_questions": 370,
+    "fraction_questions_in_clustered_videos": 0.940723,
+    "max_questions_per_video": 131,
+    "mean_questions_per_video": 5.289,
+    "median_questions_per_video": 2.0,
+    "p90_questions_per_video": 10.199999999999989,
+    "top_clustered_videos": [
+      {
+        "video_id": "aJjDZr4dh3M",
+        "num_questions": 131
+      },
+      {
+        "video_id": "zphJ3oMiqKs",
+        "num_questions": 116
+      },
+      {
+        "video_id": "rmX9AeGYscU",
+        "num_questions": 91
+      },
+      {
+        "video_id": "5PjDcGH2okQ",
+        "num_questions": 62
+      },
+      {
+        "video_id": "1gUEJeNwbEE",
+        "num_questions": 48
+      }
+    ]
+  },
+  "option_length_shortcut": {
+    "n_evaluated": 2851,
+    "chance_baseline_6way": 0.166667,
+    "longest_option_correct": 1147,
+    "longest_option_accuracy": 0.402315,
+    "binom_p_value_vs_chance": 2.1135717782320148e-195,
+    "mean_gold_char_len": 105.13,
+    "mean_distractor_char_len": 92.66,
+    "wilcoxon_p_value_gold_gt_distractor": 5.750137851011974e-204,
+    "by_modality": {
+      "CT": {
+        "n": 1072,
+        "correct": 408,
+        "longest_option_accuracy": 0.380597,
+        "p_value_vs_chance": 6.417889149582903e-63
+      },
+      "MRI": {
+        "n": 959,
+        "correct": 401,
+        "longest_option_accuracy": 0.418144,
+        "p_value_vs_chance": 2.613673395528756e-75
+      },
+      "X-ray": {
+        "n": 301,
+        "correct": 124,
+        "longest_option_accuracy": 0.41196,
+        "p_value_vs_chance": 7.584828292248566e-24
+      },
+      "other": {
+        "n": 132,
+        "correct": 50,
+        "longest_option_accuracy": 0.378788,
+        "p_value_vs_chance": 4.504422770631042e-09
+      },
+      "ultrasound": {
+        "n": 387,
+        "correct": 164,
+        "longest_option_accuracy": 0.423773,
+        "p_value_vs_chance": 1.0296488257225313e-32
+      }
+    }
+  },
+  "real_visual_dynamics_n200": {
+    "n_items": 200,
+    "kruskal_wallis_redundancy_across_modalities": {
+      "H_statistic": 8.8492,
+      "p_value": 0.06498060272933402
+    },
+    "by_modality": {
+      "CT": {
+        "n": 70,
+        "redundancy_mean": 0.4964,
+        "redundancy_median": 0.4826,
+        "redundancy_iqr": 0.4303,
+        "change_energy_mean": 0.151,
+        "change_energy_median": 0.129
+      },
+      "MRI": {
+        "n": 53,
+        "redundancy_mean": 0.5939,
+        "redundancy_median": 0.6179,
+        "redundancy_iqr": 0.4951,
+        "change_energy_mean": 0.1092,
+        "change_energy_median": 0.0953
+      },
+      "X-ray": {
+        "n": 13,
+        "redundancy_mean": 0.6576,
+        "redundancy_median": 0.7193,
+        "redundancy_iqr": 0.1827,
+        "change_energy_mean": 0.1308,
+        "change_energy_median": 0.108
+      },
+      "other": {
+        "n": 18,
+        "redundancy_mean": 0.6085,
+        "redundancy_median": 0.5375,
+        "redundancy_iqr": 0.4709,
+        "change_energy_mean": 0.1423,
+        "change_energy_median": 0.1154
+      },
+      "ultrasound": {
+        "n": 46,
+        "redundancy_mean": 0.5089,
+        "redundancy_median": 0.5016,
+        "redundancy_iqr": 0.3773,
+        "change_energy_mean": 0.1086,
+        "change_energy_median": 0.1024
+      }
+    }
+  }
+}

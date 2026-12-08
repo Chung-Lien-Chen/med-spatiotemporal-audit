@@ -1,0 +1,21 @@
+# Raw downloaded datasets and cached frames
+data/raw/
+data/processed/gray_placeholders/
+data/processed/diff_maps/
+data/processed/perturbation_audit.jsonl
+
+# Mock evaluation logs
+results/raw/mock-*
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db

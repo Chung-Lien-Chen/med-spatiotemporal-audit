@@ -1,0 +1,17 @@
+{
+  "deduplicate_by_video_id": true,
+  "manifest_file": "pilot_manifest.jsonl",
+  "manifest_sha256": "3fd2264f02a95493c139a117fbe9482213f8042a2bebfb25b18b584f7ae27723",
+  "num_items": 200,
+  "repo_id": "SuhaoYu1020/MedFrameQA",
+  "sample_size": 200,
+  "seed": 42,
+  "source_mode": "api_stratified",
+  "split": "test",
+  "stratify_by": [
+    "system",
+    "modality"
+  ],
+  "total_source_rows": 2851,
+  "unique_video_ids": 200
+}
