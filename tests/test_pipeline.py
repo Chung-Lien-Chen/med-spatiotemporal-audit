@@ -27,6 +27,16 @@ from src.forensics import (
     analyze_real_visual_dynamics,
     analyze_video_clustering,
 )
+from src.logit_evaluator import (
+    ALL_8_CONDITIONS,
+    MockLogitRunner,
+    analyze_single_model_three_prospects,
+    build_logit_perturbation,
+    load_logit_predictions,
+    run_logit_condition_with_checkpointing,
+    select_drama_pruned_indices,
+    select_mustard_keyframe_indices,
+)
 from src.metrics import (
     compute_all_metrics,
     export_rl_shortcut_hardened_splits,
@@ -450,3 +460,66 @@ def test_dataset_forensics_calculations() -> None:
     assert dyn["n_items"] == 3
     assert dyn["by_modality"]["CT"]["redundancy_mean"] == pytest.approx(0.5)
     assert dyn["by_modality"]["ultrasound"]["redundancy_median"] == pytest.approx(0.8)
+
+
+# ---------------------------------------------------------------------------
+# 7. Logit Evaluator & 3-Prospect Pipeline
+# ---------------------------------------------------------------------------
+
+def test_drama_pruned_mustard_and_three_prospects(tmp_path: Path) -> None:
+    img_dir = tmp_path / "data" / "raw" / "images"
+    img_dir.mkdir(parents=True)
+
+    # Frame 0 & Frame 1 identical textured (high redundancy -> pruned!); Frame 2 inverted (kept!)
+    grad = np.tile(np.linspace(0, 255, 64, dtype=np.uint8), (64, 1))
+    f0 = img_dir / "s_f0.jpg"
+    f1 = img_dir / "s_f1.jpg"
+    f2 = img_dir / "s_f2.jpg"
+    Image.fromarray(grad, mode="L").convert("RGB").save(f0)
+    Image.fromarray(grad, mode="L").convert("RGB").save(f1)
+    Image.fromarray(255 - grad, mode="L").convert("RGB").save(f2)
+
+    kept_drama = select_drama_pruned_indices([f0, f1, f2], redundancy_threshold=0.65)
+    assert kept_drama == [0, 2]
+
+    kf_mustard = select_mustard_keyframe_indices([f0, f1, f2])
+    assert kf_mustard == [1, 2]
+
+    items = [
+        {
+            "item_id": f"M-{i}",
+            "video_id": f"V-{i}",
+            "system": "central_nervous_system" if i % 2 == 0 else "musculoskeletal_system",
+            "organ": "brain",
+            "modality": "CT",
+            "question": f"Compare frame 1 and frame 3 progression in case {i}?",
+            "options": {"A": "short", "B": "longest distractor choice text", "C": "optC", "D": "optD", "E": "optE", "F": "optF"},
+            "label": "A",
+            "order_explicit": True,
+            "mean_redundancy": 0.5,
+            "mean_change_energy": 0.3,
+            "image_paths": ["data/raw/images/s_f0.jpg", "data/raw/images/s_f1.jpg", "data/raw/images/s_f2.jpg"],
+        }
+        for i in range(4)
+    ]
+
+    p_drama = build_logit_perturbation(items[0], "drama_pruned", items, tmp_path)
+    assert p_drama.active_num_frames == 2
+    assert p_drama.frame_order_indices == (0, 2)
+
+    p_mustard = build_logit_perturbation(items[0], "mustard_keyframe_diff", items, tmp_path)
+    assert p_mustard.active_num_frames == 3  # 2 keyframes + 1 diff map
+    assert p_mustard.diff_map_path is not None and Path(p_mustard.diff_map_path).exists()
+
+    runner = MockLogitRunner(base_model_name="test/logit-mock", seed=42)
+    logits_dir = tmp_path / "results" / "logits"
+    for cond in ALL_8_CONDITIONS:
+        p_list = [build_logit_perturbation(it, cond, items, tmp_path) for it in items]
+        run_logit_condition_with_checkpointing(runner, p_list, cond, logits_dir)
+
+    preds = load_logit_predictions(logits_dir, runner.model_name, ALL_8_CONDITIONS)
+    an = analyze_single_model_three_prospects(preds, runner.model_name, n_resamples=50, seed=42)
+    assert an["n_items"] == 4
+    assert "drama_pruned" in an["prospect_2_drama_med_pareto"]
+    assert an["prospect_2_drama_med_pareto"]["drama_pruned"]["visual_token_reduction_pct"] > 0.0
+    assert len(an["prospect_3_visual_lift_debiasing"]["alpha_sweep"]) == 6

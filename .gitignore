@@ -6,6 +6,7 @@ data/processed/perturbation_audit.jsonl
 
 # Mock evaluation logs
 results/raw/mock-*
+results/logits/mock-*
 
 # Python artifacts
 __pycache__/
